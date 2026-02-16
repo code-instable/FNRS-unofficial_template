@@ -1,6 +1,9 @@
 // lib/template.typ — Shared FNRS template library
 // Centralizes all reusable formatting, colors, fonts, and components.
 #import "@preview/cuti:0.4.0"
+#let txt-size-large = 14pt
+#let txt-size-medium = 12pt
+#let txt-size-small = 10pt
 // ─────────────────────────────────────────────
 // Colors
 // ─────────────────────────────────────────────
@@ -66,7 +69,7 @@
 }
 
 // ─────────────────────────────────────────────
-// Page setup: EN templates (A4, 1.5cm margins, Arial 12pt)
+// Page setup: EN templates (A4, 1.5cm margins, Arial txt-size-medium)
 // ─────────────────────────────────────────────
 
 #let fnrs-page-setup(show-footer: true, body) = {
@@ -76,11 +79,11 @@
     header-ascent: 0.5cm,
     footer-descent: 0.7cm,
     header: align(right)[
-      #text(font: fnrs-font-arial, size: 10pt)[#fnrs-header-text]
+      #text(font: fnrs-font-arial, size: txt-size-small)[#fnrs-header-text]
     ],
     footer: if show-footer {
       context align(right)[
-        #text(font: fnrs-font-arial, size: 10pt)[
+        #text(font: fnrs-font-arial, size: txt-size-small)[
           #counter(page).display() / #counter(page).final().first()
         ]
       ]
@@ -89,7 +92,7 @@
 
   set text(
     font: fnrs-font-arial,
-    size: 12pt,
+    size: txt-size-medium,
     lang: "en",
     region: "GB",
   )
@@ -100,6 +103,7 @@
     justify: true,
     spacing: 0pt,
     leading: 0.65em,
+    first-line-indent: 0.5em,
   )
 
   show heading: it => {
@@ -108,7 +112,7 @@
       v(6pt)
       block(spacing: 0pt)[
         #set par(justify: false)
-        #set text(weight: "bold", size: 14pt)
+        #set text(weight: "bold", size: txt-size-large)
         #if number != none { [#number.first(). ] }
         #underline(offset: 0.15em, stroke: 0.1em, cuti.fakesc(it.body))
       ]
@@ -117,7 +121,7 @@
       v(4pt)
       block(spacing: 0pt)[
         #set par(justify: false)
-        #text(weight: "bold", size: 12pt)[
+        #text(weight: "bold", size: txt-size-medium)[
           #if number != none { [#number.map(str).join(".") ] }
           #h(1.1em)
           #it.body
@@ -154,17 +158,21 @@
     inset: (x: 3.8pt, y: 6pt),
     align: center + horizon,
     table.cell(rowspan: 2, align: center + horizon)[
-      #text(weight: "bold", size: 14pt)[#title]
+      #text(weight: "bold", size: txt-size-large)[#title]
       #linebreak()
       #link(instructions-url)[#text(
-        size: 14pt,
+        size: txt-size-large,
       )[#cuti.fakesc[instructions]]]
 
     ],
-    table.cell[#text(weight: "bold", size: 10pt)[Instrument]],
-    table.cell[#text(weight: "bold", size: 10pt)[e-space number]],
-    table.cell[#if instrument != auto [#text(size: 10pt)[#instrument]]],
-    table.cell[#if espace-number != auto [#text(size: 10pt)[#espace-number]]],
+    table.cell[#text(weight: "bold", size: txt-size-small)[Instrument]],
+    table.cell[#text(weight: "bold", size: txt-size-small)[e-space number]],
+    table.cell[#if instrument != auto [#text(
+      size: txt-size-small,
+    )[#instrument]]],
+    table.cell[#if espace-number != auto [#text(
+      size: txt-size-small,
+    )[#espace-number]]],
   )
 }
 
@@ -172,12 +180,12 @@
 // Section / subsection headings
 // ─────────────────────────────────────────────
 
-/// Section heading: bold, small caps, 14pt, underlined, left-aligned
+/// Section heading: bold, small caps, txt-size-large, underlined, left-aligned
 #let fnrs-section-heading(number: none, body) = {
   v(6pt)
   block(spacing: 0pt)[
     #set par(justify: false)
-    #set text(weight: "bold", size: 14pt)
+    #set text(weight: "bold", size: txt-size-large)
     #if number != none {
       [#number. ]
     }
@@ -186,12 +194,12 @@
   v(6pt)
 }
 
-/// Sub-section heading: bold, 12pt
+/// Sub-section heading: bold, txt-size-medium
 #let fnrs-subsection-heading(number: "", body) = {
   // v(4pt)
   block(spacing: 0pt)[
     #set par(justify: false)
-    #text(weight: "bold", size: 12pt)[#number #h(1em) #body]
+    #text(weight: "bold", size: txt-size-medium)[#number #h(1em) #body]
   ]
   v(4pt)
 }
