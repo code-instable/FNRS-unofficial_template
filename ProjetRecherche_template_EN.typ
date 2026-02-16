@@ -15,9 +15,9 @@
 
 = Report on past research
 
-#v(12pt)
+#v(1em)
 #lorem(30)
-#v(12pt)
+#v(1em)
 
 = Description of the research project
 
