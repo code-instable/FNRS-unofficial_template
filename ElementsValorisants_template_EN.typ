@@ -5,8 +5,12 @@
 
 #show: fnrs-page-setup.with(show-footer: false)
 
-#fnrs-header-table(title: "KEY ELEMENTS")
+#fnrs-header-table(
+  title: "KEY ELEMENTS",
+  instrument: "",
+  espace-number: "",
+)
 
 #v(10pt)
 
-#fnrs-section-heading()[Description of key elements for the application]
+= Description of key elements for the application

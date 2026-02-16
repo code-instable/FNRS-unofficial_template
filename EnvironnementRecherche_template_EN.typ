@@ -5,8 +5,12 @@
 
 #show: fnrs-page-setup.with(show-footer: false)
 
-#fnrs-header-table(title: "RESEARCH ENVIRONMENT")
+#fnrs-header-table(
+  title: "RESEARCH ENVIRONMENT",
+  instrument: "",
+  espace-number: "",
+)
 
 #v(10pt)
 
-#fnrs-section-heading()[Description of the research environment]
+= Description of the research environment

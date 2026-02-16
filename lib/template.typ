@@ -94,11 +94,38 @@
     region: "GB",
   )
 
+  set heading(numbering: "1.1")
+
   set par(
     justify: true,
     spacing: 0pt,
     leading: 0.65em,
   )
+
+  show heading: it => {
+    let number = counter(heading).at(it.location())
+    if it.level == 1 {
+      v(6pt)
+      block(spacing: 0pt)[
+        #set par(justify: false)
+        #set text(weight: "bold", size: 14pt)
+        #if number != none { [#number.first(). ] }
+        #underline(offset: 0.15em, stroke: 0.1em, cuti.fakesc(it.body))
+      ]
+      v(6pt)
+    } else if it.level == 2 {
+      v(4pt)
+      block(spacing: 0pt)[
+        #set par(justify: false)
+        #text(weight: "bold", size: 12pt)[
+          #if number != none { [#number.map(str).join(".") ] }
+          #h(1.1em)
+          #it.body
+        ]
+      ]
+      v(4pt)
+    }
+  }
 
   show link: it => {
     set text(fill: fnrs-blue)
@@ -114,7 +141,12 @@
 
 /// Header table used by all EN templates.
 /// Cols from docx: 5386 + 1701 + 1984 = 9071 twips
-#let fnrs-header-table(title: "", instructions-url: fnrs-instructions-url) = {
+#let fnrs-header-table(
+  title: "",
+  instructions-url: fnrs-instructions-url,
+  instrument: auto,
+  espace-number: auto,
+) = {
   table(
     columns: (1fr, 1701 / 9071 * 100%, 1984 / 9071 * 100%),
     rows: (auto, 0.7cm),
@@ -131,8 +163,8 @@
     ],
     table.cell[#text(weight: "bold", size: 10pt)[Instrument]],
     table.cell[#text(weight: "bold", size: 10pt)[e-space number]],
-    table.cell[#text(size: 10pt)[]],
-    table.cell[#text(size: 10pt)[]],
+    table.cell[#if instrument != auto [#text(size: 10pt)[#instrument]]],
+    table.cell[#if espace-number != auto [#text(size: 10pt)[#espace-number]]],
   )
 }
 
