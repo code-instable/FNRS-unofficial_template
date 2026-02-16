@@ -1,0 +1,165 @@
+// lib/template.typ — Shared FNRS template library
+// Centralizes all reusable formatting, colors, fonts, and components.
+#import "@preview/cuti:0.4.0"
+// ─────────────────────────────────────────────
+// Colors
+// ─────────────────────────────────────────────
+#let fnrs-blue = rgb("#0000FF")      // hyperlinks
+#let fnrs-light-blue = rgb("#DBE5F1")      // detail_cursus title bar
+#let fnrs-light-gray = rgb("#D9D9D9")      // detail_cursus example row
+#let fnrs-light-green = rgb("#E2EFD9")     // classement header row
+#let fnrs-magenta = rgb("#8B0066")      // classement title accent
+#let fnrs-green = rgb("#538135")      // classement instruction text
+
+// ─────────────────────────────────────────────
+// Fonts
+// ─────────────────────────────────────────────
+#let fnrs-font-arial = "Arial"
+#let fnrs-font-century = ("Century Gothic", "Avenir", "Futura")
+#let fnrs-font-calibri = "Calibri"
+
+// ─────────────────────────────────────────────
+// Shared constants
+// ─────────────────────────────────────────────
+#let fnrs-table-stroke = 0.5pt + black
+#let fnrs-instructions-url = "https://e-space.frs-fnrs.be/documents_publics/ressource/BM_consignes_template_EN.pdf"
+#let fnrs-header-text = "Fonds de la Recherche Scientifique – FNRS"
+
+// ─────────────────────────────────────────────
+// Bilingual helpers
+// ─────────────────────────────────────────────
+
+/// Bold French label followed by italic English translation: `**FR** / _EN_`
+#let bilingual(
+  fr,
+  en,
+) = [#text(weight: "bold")[#fr] / #text(style: "italic")[#en]]
+
+/// Bold+italic bilingual (both bold): `**FR** / ***EN***`
+#let bilingual-bold(
+  fr,
+  en,
+) = [#text(weight: "bold")[#fr] / #text(weight: "bold", style: "italic")[#en]]
+
+/// Table header cell: bold FR on one line, bold-italic EN on the next
+#let bilingual-header(fr, en) = [
+  #text(weight: "bold")[#fr]
+  #linebreak()
+  #text(weight: "bold", style: "italic")[#en]
+]
+
+// ─────────────────────────────────────────────
+// Manual footnote
+// ─────────────────────────────────────────────
+
+/// Renders a manual footnote block (number + text, with hanging indent)
+#let manual-footnote(number, body, size: 8pt) = {
+  par(hanging-indent: 0.25cm, first-line-indent: 0pt)[
+    #text(size: size)[#super[#number] #body]
+  ]
+}
+
+/// Footnote separator line
+#let footnote-separator() = {
+  line(length: 30%, stroke: fnrs-table-stroke)
+  v(4pt)
+}
+
+// ─────────────────────────────────────────────
+// Page setup: EN templates (A4, 1.5cm margins, Arial 12pt)
+// ─────────────────────────────────────────────
+
+#let fnrs-page-setup(show-footer: true, body) = {
+  set page(
+    paper: "a4",
+    margin: (top: 1.5cm, bottom: 1.5cm, left: 1.5cm, right: 1.5cm),
+    header-ascent: 0.5cm,
+    footer-descent: 0.7cm,
+    header: align(right)[
+      #text(font: fnrs-font-arial, size: 10pt)[#fnrs-header-text]
+    ],
+    footer: if show-footer {
+      context align(right)[
+        #text(font: fnrs-font-arial, size: 10pt)[
+          #counter(page).display() / #counter(page).final().first()
+        ]
+      ]
+    },
+  )
+
+  set text(
+    font: fnrs-font-arial,
+    size: 12pt,
+    lang: "en",
+    region: "GB",
+  )
+
+  set par(
+    justify: true,
+    spacing: 0pt,
+    leading: 0.65em,
+  )
+
+  show link: it => {
+    set text(fill: fnrs-blue)
+    underline(it)
+  }
+
+  body
+}
+
+// ─────────────────────────────────────────────
+// Header table (3-col: title | instrument | e-space)
+// ─────────────────────────────────────────────
+
+/// Header table used by all EN templates.
+/// Cols from docx: 5386 + 1701 + 1984 = 9071 twips
+#let fnrs-header-table(title: "", instructions-url: fnrs-instructions-url) = {
+  table(
+    columns: (1fr, 1701 / 9071 * 100%, 1984 / 9071 * 100%),
+    rows: (auto, 0.7cm),
+    stroke: fnrs-table-stroke,
+    inset: (x: 3.8pt, y: 6pt),
+    align: center + horizon,
+    table.cell(rowspan: 2, align: center + horizon)[
+      #text(weight: "bold", size: 14pt)[#title]
+      #linebreak()
+      #link(instructions-url)[#text(
+        size: 14pt,
+      )[#cuti.fakesc[instructions]]]
+
+    ],
+    table.cell[#text(weight: "bold", size: 10pt)[Instrument]],
+    table.cell[#text(weight: "bold", size: 10pt)[e-space number]],
+    table.cell[#text(size: 10pt)[]],
+    table.cell[#text(size: 10pt)[]],
+  )
+}
+
+// ─────────────────────────────────────────────
+// Section / subsection headings
+// ─────────────────────────────────────────────
+
+/// Section heading: bold, small caps, 14pt, underlined, left-aligned
+#let fnrs-section-heading(number: none, body) = {
+  v(6pt)
+  block(spacing: 0pt)[
+    #set par(justify: false)
+    #set text(weight: "bold", size: 14pt)
+    #if number != none {
+      [#number. ]
+    }
+    #underline(offset: 0.15em, stroke: 0.1em, cuti.fakesc(body))
+  ]
+  v(6pt)
+}
+
+/// Sub-section heading: bold, 12pt
+#let fnrs-subsection-heading(number: "", body) = {
+  // v(4pt)
+  block(spacing: 0pt)[
+    #set par(justify: false)
+    #text(weight: "bold", size: 12pt)[#number #h(1em) #body]
+  ]
+  v(4pt)
+}
